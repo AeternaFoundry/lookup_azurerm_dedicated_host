@@ -5,12 +5,18 @@ Required:
     - dedicated_host_group_name
     - name
     - resource_group_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     dedicated_host_group_name = string
     name                      = string
     resource_group_name       = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -18,7 +24,7 @@ EOT
         can(regex("^[^_\\W][\\w-.]{0,78}[\\w]$", v.name))
       )
     ])
-    error_message = ""
+    error_message = "must match ^[^_\\W][\\w-.]{0,78}[\\w]$"
   }
   validation {
     condition = alltrue([
@@ -26,7 +32,7 @@ EOT
         can(regex("^[^_\\W][\\w-.]{0,78}[\\w]$", v.dedicated_host_group_name))
       )
     ])
-    error_message = ""
+    error_message = "must match ^[^_\\W][\\w-.]{0,78}[\\w]$"
   }
   validation {
     condition = alltrue([
